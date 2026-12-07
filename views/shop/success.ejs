@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<section class="card payment-card">
+  <h1>รับออเดอร์แล้ว</h1>
+  <p>เลขคำสั่งซื้อ: <code><%= order.orderNumber || order.id %></code></p>
+  <p>ยอดที่ต้องชำระ: <strong>฿<%= Number(order.total).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong></p>
+  <% if(order.paymentMethod === 'cod') { %>
+    <p>วิธีชำระเงิน: <strong>เก็บเงินปลายทาง</strong></p>
+    <p class="muted">ชำระเงินเมื่อได้รับสินค้า สต๊อกจะตัดเมื่อแอดมินยืนยันรับออเดอร์</p>
+  <% } else { %>
+    <p>สแกน QR นี้ด้วยแอปธนาคารเพื่อโอนเข้าบัญชีร้าน</p>
+    <img class="payment-qr" src="<%= qrDataUrl %>" alt="PromptPay QR ยอด ฿<%= order.total %>">
+    <p class="muted">ร้านจะตรวจยอดและยืนยันออเดอร์ก่อนตัดสต๊อก</p>
+  <% } %>
+  <p>สถานะการชำระเงิน: <strong><%= order.paymentStatus === 'paid' ? 'ชำระเงินสำเร็จ' : (order.paymentMethod === 'cod' ? 'รอเก็บเงินปลายทาง' : 'รอตรวจสอบ') %></strong></p>
+</section>
+<%- include('../partials/footer') %>

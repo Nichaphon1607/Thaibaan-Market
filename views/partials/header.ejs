@@ -1,0 +1,54 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thaibaan Market</title><link rel="stylesheet" href="/style.css"></head><body>
+<header>
+  <div class="header-left">
+    <div class="ham-nav">
+      <button type="button" class="ham-btn" id="hamBtn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="hamMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="ham-menu" id="hamMenu" role="menu">
+        <a href="/cart" role="menuitem"><span>ตะกร้า</span><% if(cartCount > 0){ %><span class="ham-badge"><%= cartCount %></span><% } %></a>
+        <a href="/my/orders" role="menuitem">ประวัติสั่งซื้อ</a>
+        <a href="/admin" role="menuitem">Admin</a>
+        <a href="/contact" role="menuitem">ติดต่อเรา</a>
+      </div>
+    </div>
+    <a class="brand" href="/" aria-label="Thaibaan Market - กลับหน้าร้าน">Thaibaan Market</a>
+  </div>
+  <nav>
+    <a href="/">หน้าร้าน</a>
+    <details class="category-nav">
+      <summary>หมวดหมู่</summary>
+    <div class="category-menu">
+        <a href="/">ทุกหมวดหมู่</a>
+        <a href="/?category=ข้าวจานเดียว%26ก๋วยเตี๋ยว">ข้าวจานเดียว&ก๋วยเตี๋ยว</a>
+        <a href="/?category=น้ำ%26น้ำปั่น">น้ำ&น้ำปั่น</a>
+        <a href="/?category=อาหารแช่แข็ง">อาหารแช่แข็ง</a>
+      </div>
+    </details>
+    <% if(customer){ %><span class="nav-user"><%= customer.name %></span><form action="/logout" method="post" class="nav-form"><button class="nav-button">ออกจากระบบ</button></form><% } else { %><a href="/login">เข้าสู่ระบบ</a><% } %>
+  </nav>
+</header>
+<script>
+(() => {
+  const btn = document.getElementById('hamBtn');
+  const menu = document.getElementById('hamMenu');
+  if (!btn || !menu) return;
+  const closeMenu = () => {
+    menu.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target) && !btn.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+})();
+</script>
+<main>
+<% if(cartNotice){ %><div class="cart-island" role="status" aria-live="polite"><span class="cart-island-half cart-island-left" aria-hidden="true"></span><span class="cart-island-half cart-island-right" aria-hidden="true"></span><span class="cart-island-icon" aria-hidden="true">✓</span><span class="cart-island-text"><%= cartNotice %></span></div><script>(()=>{const island=document.querySelector('.cart-island');if(!island)return;const text=island.querySelector('.cart-island-text');text.style.maxWidth='none';const maxW=Math.min(720,window.innerWidth-32);const target=Math.min(maxW,Math.max(160,Math.ceil(text.scrollWidth)+76));text.style.maxWidth='';island.style.setProperty('--island-target-width',`${target}px`);island.style.setProperty('--island-circle-scale',String(48/target));island.style.setProperty('--island-text-width',`${Math.max(0,target-68)}px`);island.classList.add('island-ready')})()</script><% } %>

@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<section class="card auth-card">
+  <h1>สมัครสมาชิก</h1>
+  <% if(error){ %><p class="error"><%= error %></p><% } %>
+  <form action="/register" method="post" class="stack">
+    <input type="hidden" name="next" value="<%= next %>">
+    <label>ชื่อผู้ใช้<input name="name" autocomplete="name" required maxlength="100" value="<%= form.name || '' %>"></label>
+    <label>ที่อยู่จัดส่ง<textarea name="address" autocomplete="street-address" required maxlength="500" placeholder="แม่นิ บ้านคำน้อย"><%= form.address || '' %></textarea></label>
+    <label>เบอร์โทรศัพท์<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required maxlength="10" value="<%= form.phone || '' %>"></label>
+    <label>รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)<input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+    <label class="check-label"><input type="checkbox" name="remember" checked> จดจำฉันไว้ 30 วัน</label>
+    <button>สมัครสมาชิก</button>
+  </form>
+  <p>มีบัญชีแล้ว? <a href="/login">เข้าสู่ระบบ</a></p>
+</section>
+<%- include('../partials/footer') %>

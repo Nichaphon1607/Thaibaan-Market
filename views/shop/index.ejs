@@ -1,0 +1,457 @@
+<%- include('../partials/header') %>
+<% if(!q && !activeCategory){ %>
+<section class="shop-hero hero-slider" aria-label="เมนูขายดีและสินค้าแนะนำ">
+  <div class="hero-track" id="heroTrack">
+
+    <!-- สไลด์ 1: คงเดิม (ลบปุ่มเลือกดูสินค้าแล้ว) -->
+    <div class="hero-slide">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">อร่อยง่าย ๆ ส่งตรงถึงบ้าน</p>
+        <h1>ของดีบ้านเรา<br><span>เลือกอร่อยได้ทุกวัน</span></h1>
+        <p class="hero-description">รวมเมนูขายดี เมนูแนะนำ และสินค้าแนะนำจาก Thaibaan Market</p>
+        <div class="hero-tags"><span>เมนูขายดี</span><span>เมนูแนะนำ</span><span>สินค้าแนะนำ</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 260" role="presentation">
+          <defs>
+            <linearGradient id="smoothie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbd69"/><stop offset="1" stop-color="#fb7185"/></linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".65"/></linearGradient>
+          </defs>
+          <g class="splash-art">
+            <path class="splash-ribbon" d="M63 103c-24-8-28-26-15-34 12-8 25 7 31 18-2-20 9-37 23-31 15 7 5 26-7 38 25-14 41-12 42 1 1 14-22 19-45 13-9 13-15 28-27 25-11-4-8-17-2-30Z" fill="#fb7185"/>
+            <path class="splash-drop drop-one" d="M48 137c-12 12-10 23 0 25 10-2 12-13 0-25Z" fill="#fb7185"/>
+            <path class="splash-drop drop-two" d="M245 74c-10 11-9 20 0 22 9-2 10-11 0-22Z" fill="#f59e0b"/>
+            <circle class="splash-drop drop-three" cx="247" cy="157" r="7" fill="#fb7185"/>
+          </g>
+          <g class="smoothie-cup">
+            <path d="m132 39 13-19 42 28-9 12Z" fill="#16a34a"/>
+            <path d="m104 66 118 0-17 151q-2 14-16 14h-53q-14 0-16-14Z" fill="url(#glass)" stroke="#fff" stroke-width="5"/>
+            <path d="m108 83 110 0-13 128q-1 9-12 9h-58q-11 0-12-9Z" fill="url(#smoothie)"/>
+            <path d="M109 84c24-10 39 8 59 0 18-8 32 2 50-1" fill="none" stroke="#fff5df" stroke-width="6" stroke-linecap="round"/>
+            <path d="M113 79q49-17 99 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+            <g fill="#713f32"><circle cx="136" cy="189" r="7"/><circle cx="160" cy="198" r="7"/><circle cx="184" cy="186" r="7"/><circle cx="151" cy="174" r="6"/><circle cx="178" cy="167" r="6"/></g>
+            <path d="M126 107q-9 54 0 91" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- สไลด์ 2: เมนูขายดี + ข้าวมันไก่ -->
+    <div class="hero-slide">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">ยอดสั่งซ้ำอันดับหนึ่ง</p>
+        <h1>เมนูขายดี<br><span>ข้าวมันไก่สูตรบ้านเรา</span></h1>
+        <p class="hero-description">ข้าวมันหอมนุ่ม ไก่ต้มเนื้อฉ่ำ พร้อมน้ำจิ้มเต้าเจี้ยวรสเด็ด</p>
+        <div class="hero-tags"><span>เมนูขายดี</span><span>ข้าวจานเดียว&ก๋วยเตี๋ยว</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 260" role="presentation">
+          <g class="splash-art">
+            <path class="splash-drop drop-one" d="M58 115c-10 10-9 20 0 22 9-2 10-12 0-22Z" fill="#f59e0b"/>
+            <path class="splash-drop drop-two" d="M254 86c-9 10-8 18 0 20 8-2 9-10 0-20Z" fill="#fb7185"/>
+            <circle class="splash-drop drop-three" cx="250" cy="170" r="7" fill="#16a34a"/>
+          </g>
+          <g class="smoothie-cup">
+            <!-- จาน -->
+            <ellipse cx="160" cy="172" rx="108" ry="44" fill="#fff" stroke="#fed7aa" stroke-width="5"/>
+            <ellipse cx="160" cy="170" rx="86" ry="31" fill="#fff7ed"/>
+            <!-- แตงกวา -->
+            <circle cx="88" cy="162" r="14" fill="#16a34a"/>
+            <circle cx="88" cy="162" r="10" fill="#bbf7d0"/>
+            <circle cx="102" cy="178" r="13" fill="#16a34a"/>
+            <circle cx="102" cy="178" r="9" fill="#bbf7d0"/>
+            <!-- ข้าวมัน -->
+            <path d="M110 158c4-34 30-54 62-54s56 20 60 54c-18 14-104 14-122 0Z" fill="#fef3c7" stroke="#fde68a" stroke-width="3"/>
+            <!-- เนื้อไก่หั่นชิ้น -->
+            <g fill="#f5d0a9" stroke="#d97706" stroke-width="2">
+              <rect x="132" y="130" width="46" height="14" rx="7" transform="rotate(-12 155 137)"/>
+              <rect x="142" y="143" width="48" height="14" rx="7" transform="rotate(-8 166 150)"/>
+              <rect x="150" y="156" width="44" height="13" rx="6" transform="rotate(-4 172 162)"/>
+            </g>
+            <!-- ผักชี -->
+            <path d="M168 118c-8-10 2-18 10-10 8-8 18 2 8 10Z" fill="#16a34a"/>
+            <!-- ถ้วยน้ำจิ้ม -->
+            <ellipse cx="228" cy="152" rx="24" ry="12" fill="#fff" stroke="#fdba74" stroke-width="3"/>
+            <ellipse cx="228" cy="151" rx="18" ry="8" fill="#9a3412"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- สไลด์ 3: เมนูแนะนำ + ก๋วยเตี๋ยว -->
+    <div class="hero-slide">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">ปรุงสดใหม่ชามต่อชาม</p>
+        <h1>เมนูแนะนำ<br><span>ก๋วยเตี๋ยวรสกลมกล่อม</span></h1>
+        <p class="hero-description">น้ำซุปเคี่ยวหอม เส้นเหนียวนุ่ม เครื่องแน่นเต็มชาม</p>
+        <div class="hero-tags"><span>เมนูแนะนำ</span><span>ข้าวจานเดียว&ก๋วยเตี๋ยว</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 260" role="presentation">
+          <g class="splash-art">
+            <path class="splash-drop drop-one" d="M126 68c-6-12 6-22 2-34" fill="none" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/>
+            <path class="splash-drop drop-two" d="M160 60c-6-12 6-22 2-34" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <path class="splash-drop drop-three" d="M194 68c-6-12 6-22 2-34" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g class="smoothie-cup">
+            <!-- ตะเกียบ -->
+            <line x1="175" y1="115" x2="258" y2="66" stroke="#9a3412" stroke-width="7" stroke-linecap="round"/>
+            <line x1="184" y1="126" x2="266" y2="82" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+            <!-- ชามก๋วยเตี๋ยว -->
+            <path d="M74 134h172c-8 54-38 78-86 78s-78-24-86-78Z" fill="#fff" stroke="#fed7aa" stroke-width="5"/>
+            <rect x="118" y="208" width="84" height="12" rx="6" fill="#fdba74"/>
+            <!-- น้ำซุปและเส้น -->
+            <ellipse cx="160" cy="134" rx="84" ry="24" fill="#fbbf24"/>
+            <path d="M98 134c18-10 38 10 56 0 18-10 38 10 56 0" fill="none" stroke="#fef3c7" stroke-width="7" stroke-linecap="round"/>
+            <path d="M108 144c18-8 34 8 52 0 18-8 34 8 50 0" fill="none" stroke="#fef9c3" stroke-width="6" stroke-linecap="round"/>
+            <!-- ลูกชิ้นและผัก -->
+            <circle cx="122" cy="126" r="13" fill="#d97706"/>
+            <circle cx="152" cy="122" r="14" fill="#b45309"/>
+            <ellipse cx="192" cy="132" rx="16" ry="9" fill="#16a34a"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- สไลด์ 4: สินค้าแนะนำ + เค้กมะพร้าว -->
+    <div class="hero-slide">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">หวานละมุน หอมกะทิสด</p>
+        <h1>สินค้าแนะนำ<br><span>เค้กมะพร้าวอ่อน</span></h1>
+        <p class="hero-description">เนื้อเค้กนุ่มฟู ครีมมะพร้าวหอมมัน หวานกำลังดี</p>
+        <div class="hero-tags"><span>สินค้าแนะนำ</span><span>ของหวานโฮมเมด</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 260" role="presentation">
+          <g class="splash-art">
+            <path class="splash-drop drop-one" d="M62 110c-9 9-8 18 0 20 8-2 9-11 0-20Z" fill="#fb7185"/>
+            <path class="splash-drop drop-two" d="M252 84c-9 9-8 18 0 20 8-2 9-11 0-20Z" fill="#f59e0b"/>
+            <circle class="splash-drop drop-three" cx="246" cy="168" r="7" fill="#16a34a"/>
+          </g>
+          <g class="smoothie-cup">
+            <!-- จานรองเค้ก -->
+            <ellipse cx="160" cy="192" rx="96" ry="26" fill="#fff" stroke="#fed7aa" stroke-width="5"/>
+            <!-- ตัวเค้กมะพร้าว -->
+            <path d="M88 122 216 92 228 174 88 184Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
+            <!-- ชั้นครีมมะพร้าว -->
+            <path d="M88 148 222 128v11L88 160Z" fill="#fff"/>
+            <!-- หน้าครีมขาวด้านบน -->
+            <path d="M88 122 216 92c10 6 12 18 0 22L88 134Z" fill="#ffffff" stroke="#fde68a" stroke-width="2"/>
+            <!-- เนื้อมะพร้าวขูดตกแต่ง -->
+            <path d="M126 110c10-12 24-12 34 0 10-8 24-4 28 8" fill="none" stroke="#fff7ed" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="166" cy="102" rx="18" ry="8" fill="#fef9c3" stroke="#e2e8f0" stroke-width="2"/>
+            <!-- ใบเตยตกแต่ง -->
+            <path d="M174 96c8-18 24-22 34-12-8 10-20 14-34 12Z" fill="#16a34a"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- จุดบอกสไลด์ (กดเลือกสไลด์ได้) -->
+  <div class="hero-dots" id="heroDots" aria-label="เลือกสไลด์">
+    <button type="button" class="active" aria-label="สไลด์ 1"></button>
+    <button type="button" aria-label="สไลด์ 2"></button>
+    <button type="button" aria-label="สไลด์ 3"></button>
+    <button type="button" aria-label="สไลด์ 4"></button>
+  </div>
+</section>
+
+<script>
+(() => {
+  const track = document.getElementById('heroTrack');
+  const dotsWrap = document.getElementById('heroDots');
+  if (!track || !dotsWrap) return;
+  const dots = Array.from(dotsWrap.querySelectorAll('button'));
+  let index = 0;
+
+  const goTo = (i) => {
+    index = (i + dots.length) % dots.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === index));
+  };
+
+  let timer = setInterval(() => goTo(index + 1), 4000);
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      goTo(i);
+      clearInterval(timer);
+      timer = setInterval(() => goTo(index + 1), 4000);
+    });
+  });
+})();
+</script>
+
+<% } %>
+<h1 id="products"><%= activeCategory || (q ? 'ผลการค้นหา' : 'สินค้าทั้งหมด') %></h1><form method="get" action="/" class="search"><input name="q" value="<%= q %>" placeholder="ค้นหาชื่อสินค้า"><% if(activeCategory){ %><input type="hidden" name="category" value="<%= activeCategory %>"><% } %><button>ค้นหา</button></form>
+
+<% if(!q && !activeCategory){ %>
+<section class="menu-showcase" aria-label="หมวดหมู่เมนูแนะนำ">
+  <!-- แถว 1 ซ้าย: เมนูน้ำ (เย็น) -->
+  <a href="/?category=น้ำ%26น้ำปั่น" class="card showcase-card">
+    <div class="showcase-text">
+      <span class="showcase-tag">สดชื่นดับร้อน</span>
+      <h2>เมนูน้ำ (เย็น)</h2>
+      <p>ชาไทยเย็น ชาเขียวเย็น โกโก้ ชงสดใหม่ใส่น้ำแข็ง</p>
+    </div>
+    <svg viewBox="0 0 120 120" class="showcase-svg" aria-hidden="true">
+      <path d="M68 14 L76 12 L66 52 L60 50 Z" fill="#c2410c"/>
+      <path d="M34 40 L86 40 L78 104 Q77 110 70 110 L50 110 Q43 110 42 104 Z" fill="#fb923c" stroke="#fed7aa" stroke-width="3"/>
+      <rect x="44" y="46" width="12" height="12" rx="3" fill="#fff7ed" opacity=".85" transform="rotate(-10 50 52)"/>
+      <rect x="62" y="50" width="11" height="11" rx="3" fill="#fff7ed" opacity=".85" transform="rotate(12 67 55)"/>
+      <rect x="52" y="64" width="12" height="12" rx="3" fill="#fff7ed" opacity=".75"/>
+      <path d="M31 40 Q60 45 89 40" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </a>
+
+  <!-- แถว 1 ขวา: เมนูน้ำ (ปั่น) -->
+  <a href="/?category=น้ำ%26น้ำปั่น" class="card showcase-card">
+    <div class="showcase-text">
+      <span class="showcase-tag">เนื้อเนียนละมุน</span>
+      <h2>เมนูน้ำ (ปั่น)</h2>
+      <p>ปั่นละเอียดเข้มข้น เลือกเพิ่มวิปครีมหรือไข่มุกได้</p>
+    </div>
+    <svg viewBox="0 0 120 120" class="showcase-svg" aria-hidden="true">
+      <path d="M66 12 L74 10 L65 44 L59 42 Z" fill="#16a34a"/>
+      <path d="M36 44 L84 44 L76 104 Q75 110 68 110 L52 110 Q45 110 44 104 Z" fill="#fb7185" stroke="#fed7aa" stroke-width="3"/>
+      <path d="M35 44 C35 28 50 22 60 22 C70 22 85 28 85 44 Z" fill="#fffaf5" stroke="#fde68a" stroke-width="2.5"/>
+      <circle cx="52" cy="96" r="4.5" fill="#451a03"/>
+      <circle cx="62" cy="98" r="4.5" fill="#451a03"/>
+      <circle cx="71" cy="95" r="4" fill="#451a03"/>
+    </svg>
+  </a>
+
+  <!-- แถว 2 ซ้าย: เมนูก๋วยเตี๋ยว -->
+  <a href="/?category=ข้าวจานเดียว%26ก๋วยเตี๋ยว" class="card showcase-card">
+    <div class="showcase-text">
+      <span class="showcase-tag">ซุปร้อนกลมกล่อม</span>
+      <h2>เมนูก๋วยเตี๋ยว</h2>
+      <p>เส้นเหนียวนุ่ม น้ำซุปหอมเข้มข้น เครื่องแน่นเต็มชาม</p>
+    </div>
+    <svg viewBox="0 0 120 120" class="showcase-svg" aria-hidden="true">
+      <line x1="66" y1="46" x2="104" y2="24" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/>
+      <line x1="70" y1="52" x2="108" y2="33" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+      <path d="M20 56 H100 C95 86 80 98 60 98 C40 98 25 86 20 56 Z" fill="#fff" stroke="#fdba74" stroke-width="3"/>
+      <rect x="42" y="96" width="36" height="7" rx="3.5" fill="#fdba74"/>
+      <ellipse cx="60" cy="56" rx="39" ry="11" fill="#fbbf24"/>
+      <path d="M34 56 Q46 50 58 56 T84 56" fill="none" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="45" cy="52" r="6" fill="#b45309"/>
+      <ellipse cx="74" cy="54" rx="7" ry="4" fill="#16a34a"/>
+    </svg>
+  </a>
+
+  <!-- แถว 2 ขวา: ข้าวมันไก่ -->
+  <a href="/?category=ข้าวจานเดียว%26ก๋วยเตี๋ยว" class="card showcase-card">
+    <div class="showcase-text">
+      <span class="showcase-tag">เมนูขายดี</span>
+      <h2>ข้าวมันไก่</h2>
+      <p>ข้าวมันหอมนุ่ม ไก่ต้มเนื้อฉ่ำ พร้อมน้ำจิ้มรสเด็ด</p>
+    </div>
+    <svg viewBox="0 0 120 120" class="showcase-svg" aria-hidden="true">
+      <ellipse cx="60" cy="74" rx="46" ry="22" fill="#fff" stroke="#fdba74" stroke-width="3"/>
+      <circle cx="28" cy="70" r="6.5" fill="#16a34a"/>
+      <circle cx="28" cy="70" r="4" fill="#bbf7d0"/>
+      <path d="M36 68 C38 50 52 42 66 42 C80 42 90 50 92 68 C80 75 48 75 36 68 Z" fill="#fef3c7" stroke="#fde68a" stroke-width="2"/>
+      <rect x="46" y="54" width="24" height="7" rx="3.5" fill="#f5d0a9" stroke="#d97706" stroke-width="1.5" transform="rotate(-10 58 57)"/>
+      <rect x="52" y="62" width="24" height="7" rx="3.5" fill="#f5d0a9" stroke="#d97706" stroke-width="1.5" transform="rotate(-5 64 65)"/>
+      <ellipse cx="88" cy="64" rx="10" ry="5.5" fill="#9a3412" stroke="#fff" stroke-width="2"/>
+    </svg>
+  </a>
+
+  <!-- แถว 3 ซ้าย: อาหารแช่แข็งแบบเซเว่น -->
+  <a href="/?category=อาหารแช่แข็ง" class="card showcase-card">
+    <div class="showcase-text">
+      <span class="showcase-tag">อุ่นร้อนพร้อมทาน</span>
+      <h2>อาหารแช่แข็ง</h2>
+      <p>ข้าวกล่องแช่แข็งสไตล์เซเว่น เก็บได้นาน อุ่นไมโครเวฟ 3 นาที</p>
+    </div>
+    <svg viewBox="0 0 120 120" class="showcase-svg" aria-hidden="true">
+      <!-- กล่องข้าวแช่แข็ง -->
+      <rect x="16" y="34" width="88" height="58" rx="12" fill="#1f2937" stroke="#fdba74" stroke-width="3"/>
+      <!-- ช่องข้าว + ช่องกับข้าว -->
+      <rect x="23" y="42" width="38" height="42" rx="7" fill="#fef3c7"/>
+      <rect x="65" y="42" width="32" height="42" rx="7" fill="#ea580c"/>
+      <circle cx="81" cy="56" r="7" fill="#fbbf24"/>
+      <circle cx="76" cy="70" r="5" fill="#16a34a"/>
+      <!-- ฟิล์มซีลใส + เกล็ดหิมะแช่แข็ง -->
+      <rect x="16" y="34" width="88" height="58" rx="12" fill="#ffffff" fill-opacity="0.16"/>
+      <circle cx="94" cy="28" r="13" fill="#0284c7" stroke="#fff" stroke-width="2.5"/>
+      <path d="M94 21 V35 M87 28 H101 M89 23 L99 33 M99 23 L89 33" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </a>
+</section>
+<% } %>
+
+<div class="grid"><% products.forEach(p => { %><article class="card product-card"><% if(p.imageUrl){ %><img class="product-image" src="<%= p.imageUrl %>" alt="<%= p.name %>" loading="lazy"><% } %><h2><%= p.name %></h2><p><%= p.description %></p><p>หมวด: <%= p.category %></p><strong>฿<%= p.price.toLocaleString('th-TH') %></strong><p>เหลือ <%= p.stock %> ชิ้น</p><form method="post" action="/cart/add/<%= p.id %>"><button <%= p.stock===0?'disabled':'' %>>เพิ่มลงตะกร้า</button></form></article><% }) %></div>
+<script>
+(() => {
+  const showIsland = (msg) => {
+    document.querySelectorAll('.cart-island').forEach(el => el.remove());
+    const island = document.createElement('div');
+    island.className = 'cart-island';
+    island.setAttribute('role', 'status');
+    island.setAttribute('aria-live', 'polite');
+    island.innerHTML =
+      '<span class="cart-island-half cart-island-left" aria-hidden="true"></span>' +
+      '<span class="cart-island-half cart-island-right" aria-hidden="true"></span>' +
+      '<span class="cart-island-icon" aria-hidden="true">✓</span>' +
+      '<span class="cart-island-text"></span>';
+    island.querySelector('.cart-island-text').textContent = msg;
+    document.body.appendChild(island);
+
+    const text = island.querySelector('.cart-island-text');
+    text.style.maxWidth = 'none';
+    const maxW = Math.min(720, window.innerWidth - 32);
+    const target = Math.min(maxW, Math.max(160, Math.ceil(text.scrollWidth) + 76));
+    text.style.maxWidth = '';
+    island.style.setProperty('--island-target-width', `${target}px`);
+    island.style.setProperty('--island-circle-scale', String(48 / target));
+    island.style.setProperty('--island-text-width', `${Math.max(0, target - 68)}px`);
+    requestAnimationFrame(() => island.classList.add('island-ready'));
+  };
+
+  const updateCartUI = (count) => {
+    let floatCart = document.querySelector('.floating-cart');
+    if (!floatCart) {
+      floatCart = document.createElement('a');
+      floatCart.href = '/cart';
+      floatCart.className = 'floating-cart';
+      floatCart.innerHTML =
+        '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"></path></svg>' +
+        '<span class="floating-cart-badge"></span>';
+      document.body.appendChild(floatCart);
+    }
+    floatCart.setAttribute('aria-label', `เปิดตะกร้าสินค้า (${count} ชิ้น)`);
+    floatCart.querySelector('.floating-cart-badge').textContent = count;
+    floatCart.classList.remove('floating-cart-pop');
+    void floatCart.offsetWidth;
+    floatCart.classList.add('floating-cart-pop');
+
+    const hamCartLink = document.querySelector('.ham-menu a[href="/cart"]');
+    if (hamCartLink) {
+      let badge = hamCartLink.querySelector('.ham-badge');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'ham-badge';
+        hamCartLink.appendChild(badge);
+      }
+      badge.textContent = count;
+    }
+  };
+
+  document.querySelectorAll('form[action^="/cart/add/"]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'X-Requested-With': 'fetch', 'Accept': 'application/json' }
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showIsland(data.message);
+          updateCartUI(data.cartCount);
+        } else if (data.message) {
+          alert(data.message);
+        }
+      } catch (err) {
+        form.submit();
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  });
+})();
+</script>
+<% if (!products.length) { %><p>ไม่พบสินค้า</p><% } %>
+<%- include('../partials/footer') %>
+<script>
+(() => {
+  const showIsland = (msg) => {
+    document.querySelectorAll('.cart-island').forEach(el => el.remove());
+    const island = document.createElement('div');
+    island.className = 'cart-island';
+    island.setAttribute('role', 'status');
+    island.setAttribute('aria-live', 'polite');
+    island.innerHTML =
+      '<span class="cart-island-half cart-island-left" aria-hidden="true"></span>' +
+      '<span class="cart-island-half cart-island-right" aria-hidden="true"></span>' +
+      '<span class="cart-island-icon" aria-hidden="true">✓</span>' +
+      '<span class="cart-island-text"></span>';
+    island.querySelector('.cart-island-text').textContent = msg;
+    document.body.appendChild(island);
+
+    const text = island.querySelector('.cart-island-text');
+    text.style.maxWidth = 'none';
+    const maxW = Math.min(720, window.innerWidth - 32);
+    const target = Math.min(maxW, Math.max(160, Math.ceil(text.scrollWidth) + 76));
+    text.style.maxWidth = '';
+    island.style.setProperty('--island-target-width', `${target}px`);
+    island.style.setProperty('--island-circle-scale', String(48 / target));
+    island.style.setProperty('--island-text-width', `${Math.max(0, target - 68)}px`);
+    requestAnimationFrame(() => island.classList.add('island-ready'));
+  };
+
+  const updateCartUI = (count) => {
+    let floatCart = document.querySelector('.floating-cart');
+    if (!floatCart) {
+      floatCart = document.createElement('a');
+      floatCart.href = '/cart';
+      floatCart.className = 'floating-cart';
+      floatCart.innerHTML =
+        '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"></path></svg>' +
+        '<span class="floating-cart-badge"></span>';
+      document.body.appendChild(floatCart);
+    }
+    floatCart.setAttribute('aria-label', `เปิดตะกร้าสินค้า (${count} ชิ้น)`);
+    floatCart.querySelector('.floating-cart-badge').textContent = count;
+    floatCart.classList.remove('floating-cart-pop');
+    void floatCart.offsetWidth;
+    floatCart.classList.add('floating-cart-pop');
+
+    const hamCartLink = document.querySelector('.ham-menu a[href="/cart"]');
+    if (hamCartLink) {
+      let badge = hamCartLink.querySelector('.ham-badge');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'ham-badge';
+        hamCartLink.appendChild(badge);
+      }
+      badge.textContent = count;
+    }
+  };
+
+  document.querySelectorAll('form[action^="/cart/add/"]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'X-Requested-With': 'fetch', 'Accept': 'application/json' }
+        });
+        const isJson = res.headers.get('content-type')?.includes('application/json');
+        if (!isJson) {
+          window.location.reload();
+          return;
+        }
+        const data = await res.json();
+        if (data.ok) {
+          showIsland(data.message);
+          updateCartUI(data.cartCount);
+        } else if (data.message) {
+          alert(data.message);
+        }
+      } catch (err) {
+        alert('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  });
+})();
+</script>

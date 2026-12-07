@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<h1>คำสั่งซื้อ</h1>
+<p><a href="/admin">กลับหน้าจัดการ</a></p>
+<% orders.forEach(o => { %>
+  <article class="card">
+    <div class="row"><strong>Order: <code><code><%= o.orderNumber || o.id %></code></code></strong><span><%= new Date(o.createdAt).toLocaleString('th-TH') %></span></div>
+    <p><%= o.customerName %> | <%= o.phone %></p>
+    <% if(o.shippingAddress){ %><p>ที่อยู่จัดส่ง: <%= o.shippingAddress %></p><% } %>
+    <ul><% o.items.forEach(i => { %><li><%= i.name %> × <%= i.quantity %> = ฿<%= i.unitPrice*i.quantity %></li><% }) %></ul>
+    <p>รวม ฿<strong><%= Number(o.total).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong></p>
+    <p>วิธีชำระเงิน: <strong><%= o.paymentMethod === 'cod' ? 'เก็บเงินปลายทาง' : 'โอนเงิน / PromptPay' %></strong></p>
+    <p>สถานะออเดอร์: <strong><%= ({new:'รอยืนยันออเดอร์ (ยังไม่ตัดสต๊อก)', confirming:'กำลังตรวจสต๊อก', confirmed:'ยืนยันแล้ว', preparing:'กำลังเตรียม', completed:'เสร็จแล้ว', cancelled:'ยกเลิก'})[o.orderStatus] || 'รับออเดอร์แล้ว' %></strong></p>
+    <p>การชำระเงิน: <strong class="<%= o.paymentStatus === 'paid' ? 'paid' : 'unpaid' %>"><%= o.paymentStatus === 'paid' ? 'ชำระเงินสำเร็จ' : (o.paymentMethod === 'cod' ? 'รอเก็บเงินปลายทาง' : 'รอตรวจเงิน') %></strong></p>
+    <% if (o.paymentStatus === 'paid' && o.paymentConfirmedAt) { %><p>แอดมินยืนยันเวลา <%= new Date(o.paymentConfirmedAt).toLocaleString('th-TH') %> โดย <%= o.paymentConfirmedBy || 'แอดมิน' %></p><% } %>
+    <div class="row order-actions">
+      <% if (o.orderStatus === 'new') { %><form method="post" action="/admin/orders/<%= o.id %>/confirm" onsubmit="return confirm('ยืนยันรับออเดอร์และตัดสต๊อกตามรายการนี้?')"><button>ยืนยันออเดอร์และตัดสต๊อก</button></form><% } %>
+      <% if (o.orderStatus === 'confirmed') { %><form method="post" action="/admin/orders/<%= o.id %>/preparing"><button>เริ่มเตรียมสินค้า</button></form><% } %>
+      <% if (o.paymentStatus !== 'paid' && ['confirmed','preparing','completed'].includes(o.orderStatus)) { %><form method="post" action="/admin/orders/<%= o.id %>/confirm-payment" onsubmit="return confirm('ยืนยันว่าได้รับเงินครบแล้ว?')"><button class="confirm-payment"><%= o.paymentMethod === 'cod' ? 'ยืนยันว่าเก็บเงินปลายทางแล้ว' : 'ยืนยันว่าเงินเข้าแล้ว' %></button></form><% } %>
+      <% if (['new','confirmed','preparing'].includes(o.orderStatus)) { %><form method="post" action="/admin/orders/<%= o.id %>/cancel" onsubmit="return confirm('ยืนยันยกเลิกออเดอร์? หากตัดสต๊อกแล้วจะคืนเข้าสต๊อก')"><button class="danger">ยกเลิกออเดอร์</button></form><% } %>
+    </div>
+  </article>
+<% }) %>
+<% if(!orders.length){ %><p>ยังไม่มีคำสั่งซื้อ</p><% } %>
+<%- include('../partials/footer') %>

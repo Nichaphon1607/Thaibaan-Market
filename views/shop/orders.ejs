@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<h1>ประวัติคำสั่งซื้อ</h1>
+<% orders.forEach(o => { %>
+  <article class="card">
+    <div class="row"><strong>ออเดอร์ <code><code><%= o.orderNumber || o.id %></code></code></strong><span><%= new Date(o.createdAt).toLocaleString('th-TH') %></span></div>
+    <ul><% o.items.forEach(i => { %><li><%= i.name %> × <%= i.quantity %> — ฿<%= (i.unitPrice * i.quantity).toLocaleString('th-TH') %></li><% }) %></ul>
+    <p>ยอดรวม <strong>฿<%= Number(o.total).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong></p>
+    <p>ชำระแบบ <%= o.paymentMethod === 'cod' ? 'เก็บเงินปลายทาง' : 'โอนเงิน / PromptPay' %></p>
+    <p>ที่อยู่จัดส่ง: <%= o.shippingAddress %></p>
+    <p>สถานะออเดอร์: <strong><%= ({new:'รอร้านยืนยัน', confirming:'กำลังตรวจสต๊อก', confirmed:'ยืนยันแล้ว', preparing:'กำลังเตรียม', completed:'เสร็จแล้ว', cancelled:'ยกเลิกแล้ว'})[o.orderStatus] || o.orderStatus %></strong></p>
+    <p>สถานะชำระเงิน: <strong><%= o.paymentStatus === 'paid' ? 'ชำระแล้ว' : (o.paymentMethod === 'cod' ? 'รอเก็บเงินปลายทาง' : 'รอตรวจสอบ') %></strong></p>
+    <% if(o.orderStatus === 'new' && o.paymentStatus === 'unpaid') { %><form method="post" action="/my/orders/<%= o.id %>/cancel"><button class="danger">ยกเลิกออเดอร์</button></form><% } %>
+  </article>
+<% }) %>
+<% if(!orders.length) { %><p>ยังไม่มีประวัติคำสั่งซื้อ</p><% } %>
+<%- include('../partials/footer') %>

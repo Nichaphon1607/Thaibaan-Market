@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+<h1><%= product && product._id ? 'แก้ไขสินค้า' : 'เพิ่มสินค้า' %></h1>
+<% if(error){ %><p class="error"><%= error %></p><% } %>
+<form class="stack" method="post" enctype="multipart/form-data" action="<%= product && product._id ? '/admin/products/'+product._id+'/edit' : '/admin/products' %>">
+  <label>ชื่อ
+    <input name="name" required maxlength="100" value="<%= product?.name || '' %>">
+  </label>
+  <label>รายละเอียด
+    <textarea name="description" maxlength="500"><%= product?.description || '' %></textarea>
+  </label>
+  <label>หมวดหมู่
+    <select name="category" required>
+      <option value="">-- เลือกหมวดหมู่ --</option>
+      <option value="ข้าวจานเดียว&ก๋วยเตี๋ยว" <%= product?.category === 'ข้าวจานเดียว&ก๋วยเตี๋ยว' ? 'selected' : '' %>>ข้าวจานเดียว&ก๋วยเตี๋ยว</option>
+      <option value="น้ำ&น้ำปั่น" <%= product?.category === 'น้ำ&น้ำปั่น' ? 'selected' : '' %>>น้ำ&น้ำปั่น</option>
+      <option value="อาหารแช่แข็ง" <%= product?.category === 'อาหารแช่แข็ง' ? 'selected' : '' %>>อาหารแช่แข็ง</option>
+    </select>
+  </label>
+  <label>ราคา
+    <input type="number" min="0" step="0.01" name="price" required value="<%= product?.price ?? '' %>">
+  </label>
+  <label>จำนวนคงเหลือ
+    <input type="number" min="0" step="1" name="stock" required value="<%= product?.stock ?? '' %>">
+  </label>
+  <label>อัปโหลดรูปภาพจากเครื่อง (JPG, PNG, WEBP ไม่เกิน 5MB)
+    <input type="file" name="imageFile" accept="image/*">
+  </label>
+  <% if (product?.imageUrl) { %>
+    <div>
+      <p class="muted">รูปปัจจุบัน:</p>
+      <img src="<%= product.imageUrl %>" alt="รูปสินค้า" style="max-width:160px;border-radius:8px;border:1px solid #e2e8f0">
+    </div>
+  <% } %>
+  <label>หรือใส่ URL รูปภาพ (ไม่บังคับ)
+    <input name="imageUrl" value="<%= product?.imageUrl || '' %>">
+  </label>
+  <button type="submit">บันทึก</button>
+</form>
+<p><a href="/admin">กลับ</a></p>
+<%- include('../partials/footer') %>

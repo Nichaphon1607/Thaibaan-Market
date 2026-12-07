@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<section class="card auth-card">
+  <h1>เข้าสู่ระบบลูกค้า</h1>
+  <% if(error){ %><p class="error"><%= error %></p><% } %>
+  <form action="/login" method="post" class="stack">
+    <input type="hidden" name="next" value="<%= next %>">
+    <label>เบอร์โทรศัพท์<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required maxlength="10"></label>
+    <label>รหัสผ่าน<input name="password" type="password" autocomplete="current-password" required></label>
+    <label class="check-label"><input type="checkbox" name="remember"> จดจำฉันไว้ 30 วัน</label>
+    <button>เข้าสู่ระบบ</button>
+  </form>
+  <p>ยังไม่มีบัญชี? <a href="/register?next=<%= encodeURIComponent(next) %>">สมัครสมาชิก</a></p>
+</section>
+<%- include('../partials/footer') %>

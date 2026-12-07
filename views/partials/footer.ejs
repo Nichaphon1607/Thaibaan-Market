@@ -1,0 +1,13 @@
+</main>
+<% if (cartCount > 0) { %>
+  <a href="/cart" class="floating-cart <%= cartNotice ? 'floating-cart-pop' : '' %>" aria-label="เปิดตะกร้าสินค้า (<%= cartCount %> ชิ้น)">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="20" r="1.5"></circle>
+      <circle cx="18" cy="20" r="1.5"></circle>
+      <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"></path>
+    </svg>
+    <span class="floating-cart-badge"><%= cartCount %></span>
+  </a>
+<% } %>
+<footer>Mini E-Commerce • MongoDB Lab</footer>
+</body></html>
